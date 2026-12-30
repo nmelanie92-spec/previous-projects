@@ -127,21 +127,38 @@ function createNotesCanvas() {
 var music = document.getElementById("myAudio");
 
 function pauseMusic() {
-  if (music) music.pause();
+    if (music) music.pause();
 }
 
 if (music) {
     music.loop = true;
 }
-else{
-  music.addEventListener('ended', function() {
-  this.currentTime = 0;
-  this.play();
-  }, false);
-}
 
 function playMusic() {
-  if (music) music.play();
+    if (music) {
+        music.play().catch(error => {
+            console.log("Music could not start:", error);
+        });
+    }
+}
+
+// Music button
+const musicButton = document.getElementById('music-button');
+
+if (musicButton) {
+    let isMusicOn = true;
+
+    musicButton.addEventListener('click', function() {
+        if (isMusicOn) {
+            musicButton.style.backgroundImage = "url('img/no-music.png')";
+            isMusicOn = false;
+            pauseMusic();
+        } else {
+            musicButton.style.backgroundImage = "url('img/music.png')";
+            isMusicOn = true;
+            playMusic();
+        }
+    });
 }
 
 // Funciones para botón de música
@@ -164,22 +181,22 @@ if (musicButton) {
 
 // Funciones para dropdown de idiomas
 function toggleLangDrop() {
-  document.getElementById("langDrop").classList.toggle("show");
+    const dropdown = document.getElementById("langDrop");
+
+    if (dropdown) {
+        dropdown.classList.toggle("show");
+    }
 }
 
-// Cierra el dropdown si el usuario hace clic fuera de él
-window.onclick = function(event) {
-  if (!event.target.matches('.lang-button')) {
-    var dropdowns = document.getElementsByClassName("lang-content");
-    var i;
-    for (i = 0; i < dropdowns.length; i++) {
-      var openDropdown = dropdowns[i];
-      if (openDropdown.classList.contains('show')) {
-        openDropdown.classList.remove('show');
-      }
+// Close the dropdown when clicking outside it.
+document.addEventListener("click", function(event) {
+    const languageMenu = document.querySelector(".language-dropdown");
+    const dropdown = document.getElementById("langDrop");
+
+    if (languageMenu && dropdown && !languageMenu.contains(event.target)) {
+        dropdown.classList.remove("show");
     }
-  }
-}
+});
 
 
 // Funciones para tutorial
@@ -691,67 +708,4 @@ if (mixButton) {
     generateMixedFractions();
   }
 });
-}
-
-
-const translations = {
-    en: {
-        title: "Comparing Fractions",
-        play: "Play",
-        music: "Music",
-        languages: "Languages"
-    },
-    es: {
-        title: "Comparando Fracciones",
-        play: "Jugar",
-        music: "Música",
-        languages: "Idiomas"
-    },
-    fr: {
-        title: "Comparer les fractions",
-        play: "Jouer",
-        music: "Musique",
-        languages: "Langues"
-    },
-    pt: {
-        title: "Comparando Frações",
-        play: "Jogar",
-        music: "Música",
-        languages: "Idiomas"
-    },
-    it: {
-        title: "Confrontare le frazioni",
-        play: "Gioca",
-        music: "Musica",
-        languages: "Lingue"
-    },
-    ca: {
-        title: "Comparant fraccions",
-        play: "Jugar",
-        music: "Música",
-        languages: "Idiomes"
-    }
-};
-
-function changeLanguage(lang) {
-    const t = translations[lang];
-    if (!t) return;
-
-    // Only translate the homepage title here
-    const playButton = document.querySelector(".play-button");
-
-    if (playButton) {
-        const title = document.querySelector("h1");
-        const play = playButton.querySelector("span");
-        const musicLabel = document.querySelector("#music-button span");
-        const languageLabel = document.querySelector(".lang-button span");
-
-        if (title) title.textContent = t.title;
-        if (play) play.textContent = t.play;
-        if (musicLabel) musicLabel.textContent = t.music;
-        if (languageLabel) languageLabel.textContent = t.languages;
-    }
-
-    const dropdown = document.getElementById("langDrop");
-    if (dropdown) dropdown.classList.remove("show");
 }
