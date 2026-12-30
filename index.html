@@ -18,14 +18,17 @@
             </div>
             <div class = 'child inline-block-child'>
                 <div class="language-dropdown">
-                    <button onclick="toggleLangDrop()" class="lang-button"><span>Idiomas</span></button>
+                    <button type="button" onclick="toggleLangDrop()" class="lang-button">
+                        <span>Idiomas</span>
+                    </button>
+
                     <div id="langDrop" class="lang-content">
-                        <a href="#">English</a>
-                        <a href="#">Espanol (Espana)</a>
-                        <a href="#">Francais</a>
-                        <a href="#">Portugues</a>
-                        <a href="#">Italiano</a>
-                        <a href="#">Catala</a>
+                        <button onclick="changeLanguage('en')">English</button>
+                        <button onclick="changeLanguage('es')">Español</button>
+                        <button onclick="changeLanguage('fr')">Français</button>
+                        <button onclick="changeLanguage('pt')">Português</button>
+                        <button onclick="changeLanguage('it')">Italiano</button>
+                        <button onclick="changeLanguage('ca')">Català</button>
                     </div>
                 </div>
             </div>

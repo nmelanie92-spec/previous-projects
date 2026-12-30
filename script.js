@@ -130,8 +130,8 @@ function pauseMusic() {
   if (music) music.pause();
 }
 
-if (typeof music.loop == 'boolean'){
-  music.loop = true;
+if (music) {
+    music.loop = true;
 }
 else{
   music.addEventListener('ended', function() {
@@ -194,7 +194,7 @@ function nextStep() {
     document.getElementById(`tutorial-step-${currentStep}`).style.display = 'block';
 
   } else if (currentStep === totalSteps) {
-    window.location.href = 'nivels.php';
+    window.location.href = 'nivels.html';
   }
 }
 
@@ -218,9 +218,9 @@ function nextLevel() {
     const next = document.getElementById(`level-${currentLevel}`);
     if (next) next.style.display = 'block';
   } else {
-    console.log('Redirecting to nivels.php from level', currentLevel);
+    console.log('Redirecting to nivels.html from level', currentLevel);
     currentLevel++;
-    window.location.href = 'nivels.php';
+    window.location.href = 'nivels.html';
   }
 
 }
@@ -550,9 +550,9 @@ function fracmixsolve() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const path = window.location.pathname || '';
-  const hasAvan = !!document.querySelector('.avan-button') || path.endsWith('avanzado.php');
-  const hasImp = !!document.querySelector('.imp-button') || path.endsWith('frac_imp.php');
-  const hasMix = !!document.querySelector('.mix-button') || path.endsWith('num_mix.php');
+  const hasAvan = !!document.querySelector('.avan-button') || path.endsWith('avanzado.html');
+  const hasImp = !!document.querySelector('.imp-button') || path.endsWith('frac_imp.html');
+  const hasMix = !!document.querySelector('.mix-button') || path.endsWith('num_mix.html');
 
   if (hasAvan) {
     generateAvanFractions();
@@ -566,8 +566,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function updateScoreUI() {
-  document.getElementById('score-display').textContent = score;
-  document.getElementById('final-score').textContent = score;
+  const display = document.getElementById('score-display');
+  const final = document.getElementById('final-score');
+
+  if (display) display.textContent = score;
+  if (final) final.textContent = score;
 }
 
 // Función para botón de ingresar
@@ -690,3 +693,65 @@ if (mixButton) {
 });
 }
 
+const translations = {
+    en: {
+        title: "Comparing Fractions",
+        play: "Play",
+        music: "Music",
+        languages: "Languages"
+    },
+    es: {
+        title: "Comparando Fracciones",
+        play: "Jugar",
+        music: "Música",
+        languages: "Idiomas"
+    },
+    fr: {
+        title: "Comparer les fractions",
+        play: "Jouer",
+        music: "Musique",
+        languages: "Langues"
+    },
+    pt: {
+        title: "Comparando Frações",
+        play: "Jogar",
+        music: "Música",
+        languages: "Idiomas"
+    },
+    it: {
+        title: "Confrontare le frazioni",
+        play: "Gioca",
+        music: "Musica",
+        languages: "Lingue"
+    },
+    ca: {
+        title: "Comparant fraccions",
+        play: "Jugar",
+        music: "Música",
+        languages: "Idiomes"
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    document.querySelector("h1")?.textContent = t.title;
+    document.querySelector(".play-button span")?.textContent = t.play;
+    document.querySelector("#music-button span")?.textContent = t.music;
+    document.querySelector(".lang-button span")?.textContent = t.languages;
+
+    document.getElementById("langDrop")?.classList.remove("show");
+}
+
+const title = document.querySelector("h1");
+if (title) title.textContent = t.title;
+
+const play = document.querySelector(".play-button span");
+if (play) play.textContent = t.play;
+
+const musicLabel = document.querySelector("#music-button span");
+if (musicLabel) musicLabel.textContent = t.music;
+
+const languageLabel = document.querySelector(".lang-button span");
+if (languageLabel) languageLabel.textContent = t.languages;
