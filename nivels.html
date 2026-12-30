@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script defer src="translations.js"></script>
     <script defer src="script.js"></script>
     <title>Nivel de Dificultad</title>
 </head>
@@ -22,17 +23,17 @@
                 <button id="music-button" class="music-button" type="button"><span>Musica</span></button>
             </div>
             <div class = 'child inline-block-child'>
-                <div class="language-dropdown">
-                    <button onclick="toggleLangDrop()" class="lang-button"><span>Idiomas</span></button>
-                    <div id="langDrop" class="lang-content">
-                        <a href="#">English</a>
-                        <a href="#">Espanol (Espana)</a>
-                        <a href="#">Francais</a>
-                        <a href="#">Portugues</a>
-                        <a href="#">Italiano</a>
-                        <a href="#">Catala</a>
-                    </div>
+                <div id="langDrop" class="lang-content">
+                    <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                    <a href="#" onclick="changeLanguage('es'); return false;">Español (España)</a>
+                    <a href="#" onclick="changeLanguage('fr'); return false;">Français</a>
+                    <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    <a href="#" onclick="changeLanguage('it'); return false;">Italiano</a>
+                    <a href="#" onclick="changeLanguage('ca'); return false;">Català</a>
                 </div>
+                <button type="button" onclick="toggleLangDrop()" class="lang-button">
+                    <span>Idiomas</span>
+                </button>
             </div>
             <div class = 'child inline-block-child'>
                 <a href="index.html" class="log-out-button"><span>Salir</span></a>
