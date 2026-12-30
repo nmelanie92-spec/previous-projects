@@ -146,7 +146,7 @@ function playMusic() {
 const musicButton = document.getElementById('music-button');
 
 if (musicButton) {
-    let isMusicOn = true;
+    let isMusicOn = false; // Default state is off
 
     musicButton.addEventListener('click', function() {
         if (isMusicOn) {

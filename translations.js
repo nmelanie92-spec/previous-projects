@@ -248,19 +248,16 @@ const translations = {
 };
 
 // Apply the selected language to the current page.
+// Change the selected language.
 function changeLanguage(language) {
-    const selected = translations[language];
+    if (!translations[language]) return;
 
-    if (!selected) return;
-
-    // Always reload the page so translations start from Spanish.
     localStorage.setItem("selectedLanguage", language);
 
-    // Reload the current page.
     window.location.reload();
 }
 
-// Restore the selected language when the page loads.
+// Apply the saved language whenever a page loads.
 document.addEventListener("DOMContentLoaded", function () {
     const savedLanguage =
         localStorage.getItem("selectedLanguage") || "es";
@@ -281,8 +278,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const trimmedText = originalText.trim();
 
         if (selected[trimmedText]) {
-            const leadingSpaces = originalText.match(/^\\s*/)[0];
-            const trailingSpaces = originalText.match(/\\s*$/)[0];
+            const leadingSpaces = originalText.match(/^\s*/)[0];
+            const trailingSpaces = originalText.match(/\s*$/)[0];
 
             node.nodeValue =
                 leadingSpaces + selected[trimmedText] + trailingSpaces;
