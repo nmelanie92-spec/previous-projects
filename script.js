@@ -693,6 +693,7 @@ if (mixButton) {
 });
 }
 
+
 const translations = {
     en: {
         title: "Comparing Fractions",
@@ -736,22 +737,21 @@ function changeLanguage(lang) {
     const t = translations[lang];
     if (!t) return;
 
-    document.querySelector("h1")?.textContent = t.title;
-    document.querySelector(".play-button span")?.textContent = t.play;
-    document.querySelector("#music-button span")?.textContent = t.music;
-    document.querySelector(".lang-button span")?.textContent = t.languages;
+    // Only translate the homepage title here
+    const playButton = document.querySelector(".play-button");
 
-    document.getElementById("langDrop")?.classList.remove("show");
+    if (playButton) {
+        const title = document.querySelector("h1");
+        const play = playButton.querySelector("span");
+        const musicLabel = document.querySelector("#music-button span");
+        const languageLabel = document.querySelector(".lang-button span");
+
+        if (title) title.textContent = t.title;
+        if (play) play.textContent = t.play;
+        if (musicLabel) musicLabel.textContent = t.music;
+        if (languageLabel) languageLabel.textContent = t.languages;
+    }
+
+    const dropdown = document.getElementById("langDrop");
+    if (dropdown) dropdown.classList.remove("show");
 }
-
-const title = document.querySelector("h1");
-if (title) title.textContent = t.title;
-
-const play = document.querySelector(".play-button span");
-if (play) play.textContent = t.play;
-
-const musicLabel = document.querySelector("#music-button span");
-if (musicLabel) musicLabel.textContent = t.music;
-
-const languageLabel = document.querySelector(".lang-button span");
-if (languageLabel) languageLabel.textContent = t.languages;
