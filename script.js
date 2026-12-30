@@ -161,24 +161,6 @@ if (musicButton) {
     });
 }
 
-// Funciones para botón de música
-const musicButton = document.getElementById('music-button');
-if (musicButton) {
-  let isMusicOn = true;
-
-  musicButton.addEventListener('click', function() {
-      if (isMusicOn) {
-        musicButton.style.backgroundImage = "url('img/no-music.png')";
-        isMusicOn = false;
-        pauseMusic();
-      } else {
-        musicButton.style.backgroundImage = "url('img/music.png')";
-        isMusicOn = true;
-        playMusic();
-      }
-  });
-}
-
 // Funciones para dropdown de idiomas
 function toggleLangDrop() {
     const dropdown = document.getElementById("langDrop");

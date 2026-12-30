@@ -62,7 +62,7 @@ const translations = {
     "Ingresar": "Submit",
     "Problema Una": "Problem One",
     "Problema Dos": "Problem Two",
-    "Problema Tres": "Problem Four",
+    "Problema Tres": "Problem Three",
     "Problema Cuatro": "Problem Four",
     "Problema Cinco": "Problem Five",
     "¡Terminaste!": "You finished!",
@@ -249,54 +249,51 @@ const translations = {
 
 // Apply the selected language to the current page.
 function changeLanguage(language) {
-  const selected = translations[language];
+    const selected = translations[language];
 
-  if (!selected) return;
+    if (!selected) return;
 
-  // Translate regular text while preserving spaces and HTML elements.
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
+    // Always reload the page so translations start from Spanish.
+    localStorage.setItem("selectedLanguage", language);
 
-  let node;
-
-  while ((node = walker.nextNode())) {
-    const originalText = node.nodeValue;
-    const trimmedText = originalText.trim();
-
-    if (selected[trimmedText]) {
-      const leadingSpaces = originalText.match(/^\s*/)[0];
-      const trailingSpaces = originalText.match(/\s*$/)[0];
-
-      node.nodeValue =
-        leadingSpaces + selected[trimmedText] + trailingSpaces;
-    }
-  }
-
-  // Translate the browser tab title.
-  const titleText = document.title.trim();
-
-  if (selected[titleText]) {
-    document.title = selected[titleText];
-  }
-
-  // Update the page language and save the choice.
-  document.documentElement.lang = language;
-  localStorage.setItem("selectedLanguage", language);
-
-  // Close the language dropdown if it exists.
-  const dropdown = document.getElementById("langDrop");
-
-  if (dropdown) {
-    dropdown.classList.remove("show");
-  }
+    // Reload the current page.
+    window.location.reload();
 }
 
-// Restore the player's language preference on every page.
+// Restore the selected language when the page loads.
 document.addEventListener("DOMContentLoaded", function () {
-  const savedLanguage =
-    localStorage.getItem("selectedLanguage") || "es";
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "es";
 
-  changeLanguage(savedLanguage);
+    const selected = translations[savedLanguage];
+
+    if (!selected) return;
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+        const originalText = node.nodeValue;
+        const trimmedText = originalText.trim();
+
+        if (selected[trimmedText]) {
+            const leadingSpaces = originalText.match(/^\\s*/)[0];
+            const trailingSpaces = originalText.match(/\\s*$/)[0];
+
+            node.nodeValue =
+                leadingSpaces + selected[trimmedText] + trailingSpaces;
+        }
+    }
+
+    const titleText = document.title.trim();
+
+    if (selected[titleText]) {
+        document.title = selected[titleText];
+    }
+
+    document.documentElement.lang = savedLanguage;
 });
